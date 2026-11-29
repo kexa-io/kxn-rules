@@ -1,1 +1,4 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2026-120705  OSGeo GeoServer: no affected/fixed version ranges (not in NVD, KEV text gives none), no version exposed over HTTP, no distribution package
+CVE-2026-129243  OSGeo GeoServer: no affected/fixed version ranges (not in NVD, KEV text gives none), no version exposed over HTTP, no distribution package
+CVE-2026-136716  generated rules failed the checks (workflow run 46273501987)
