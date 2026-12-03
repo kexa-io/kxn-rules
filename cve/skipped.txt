@@ -1,1 +1,2 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2026-125160  TYPO3 CMS: PHP application installed via Composer, no distribution package or official container image for affected versions, and no version exposed in headers or default page
