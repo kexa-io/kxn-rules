@@ -1,1 +1,4 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2026-139934  Microsoft Azure API Management: Azure-hosted cloud service fixed by the vendor, no installable package, image or version visible remotely
+CVE-2026-80325  Ping Identity PingIDM: Java application distributed as a zip, no distribution package or public container image, no version visible remotely, and the fix also needs a configuration update
+CVE-2026-80326  Ping Identity PingIDM: Java application distributed as a zip, no distribution package or public container image, and no version visible remotely
