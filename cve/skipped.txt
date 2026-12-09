@@ -1,1 +1,6 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2026-142748  Microsoft .NET Framework: NVD gives no affected builds or fixed UBR, and the framework version is not visible remotely
+CVE-2026-145717  F5 BIG-IP APM: network appliance (F5 is not a supported device vendor), no version in HTTP headers or page, and NVD lists no affected ranges
+CVE-2026-144435  F5 AI Guardrails and Red Team: vendor appliance/service with no distribution package, no version in HTTP headers or page, NVD lists no affected ranges, and exposure depends on a non-default setting (CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL) not visible remotely
+CVE-2026-131530  Cisco Secure Email Gateway (AsyncOS): appliance OS not among supported SSH device OSes, no version in HTTP headers or page, and NVD has no affected ranges yet
+CVE-2026-145693  Microsoft Exchange Server: no permanent security update or fixed build exists yet (mitigation only), NVD gives only CU names and no fixed version, so no build can be proven compliant
