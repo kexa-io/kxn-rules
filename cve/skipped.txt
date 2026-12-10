@@ -1,1 +1,6 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2026-136858  generated rules failed the checks (workflow run 48650512182)
+CVE-2026-147577  Fortinet FortiAnalyzer/FortiManager: dedicated appliance OS (not fortios, no ssh device object), no distribution package or container image, and no version in HTTP headers or default page
+CVE-2026-105519  Microsoft Windows IIS: no affected builds or fixed UBRs in KEV/NVD data (affected list empty), and the IIS Server header (Microsoft-IIS/10.0) carries no patch level
+CVE-2026-0342  generated rules failed the checks (workflow run 48650512182)
+CVE-2026-23871  Meta WhatsApp for Android / WhatsApp Business for Android: mobile app, no distribution package, container image or remotely visible version
