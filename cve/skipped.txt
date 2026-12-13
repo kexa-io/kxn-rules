@@ -1,1 +1,6 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2026-140097  Vite: npm development-server library with no distribution package or official container image, and no version in headers or default page
+CVE-2026-136858  generated rules failed the checks (workflow run 49159302082)
+CVE-2026-147577  Fortinet FortiAnalyzer/FortiManager: appliance firmware, not a distribution package or container image, no fortimanager/fortianalyzer OS in the SSH device object, and no version in HTTP headers or default page
+CVE-2026-0342  generated rules failed the checks (workflow run 49159302082)
+CVE-2026-105519  generated rules failed the checks (workflow run 49159302082)
