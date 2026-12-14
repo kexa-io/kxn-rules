@@ -1,149 +1,425 @@
 [metadata]
 version = "1.0.0"
 provider = "aws"
-description = "AWS CloudFront distribution security rules"
+description = "AWS CloudFront security best practices: viewer and origin TLS, WAF, logging and origin access control (AWS Foundational Security Best Practices, Prowler-style checks)"
 tags = ["aws", "cloudfront", "cdn", "security"]
 
+# Object: aws_cloudfront_distribution (ListDistributions + GetDistributionConfig
+# on the global CloudFront endpoint).
+
+# Remediation: set ViewerProtocolPolicy to redirect-to-https on the default and every other cache behavior: aws cloudfront update-distribution --id <id> --if-match <etag> --distribution-config file://config.json
 [[rules]]
-name = "cloudfront-minimum-tls-1.2"
-description = "Ensure CloudFront distribution uses TLS 1.2 minimum"
+name = "aws-cloudfront-viewer-https"
+description = "CloudFront distributions require HTTPS from viewers on every cache behavior (https-only or redirect-to-https)"
 level = 2
 object = "aws_cloudfront_distribution"
-tags = ["encryption", "tls", "soc2"]
+tags = ["cloudfront", "tls"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.3"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.h"
+  section = "Cryptography"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC6.7"
+  section = "Protection of data in transmission"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "32.1.a"
+  section = "Pseudonymisation and encryption of personal data"
 
   [[rules.conditions]]
-  property = "viewer_certificate.minimum_protocol_version"
+  property = "viewer_https_only"
   condition = "EQUAL"
-  value = "TLSv1.2_2021"
+  value = true
 
+# Remediation: set ViewerCertificate.MinimumProtocolVersion to TLSv1.2_2021 in the distribution config and update the distribution
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.24"
+  section = "Use of cryptography"
 [[rules]]
-name = "cloudfront-https-only"
-description = "Ensure CloudFront distribution enforces HTTPS only"
+name = "aws-cloudfront-viewer-tls12"
+description = "CloudFront distributions with a custom certificate require TLS 1.2 or later from viewers"
 level = 2
 object = "aws_cloudfront_distribution"
-tags = ["encryption", "https", "soc2"]
+tags = ["cloudfront", "tls"]
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.h"
+  section = "Cryptography"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC6.7"
+  section = "Protection of data in transmission"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "32.1.a"
+  section = "Pseudonymisation and encryption of personal data"
 
   [[rules.conditions]]
-  property = "default_cache_behavior.viewer_protocol_policy"
+  operator = "OR"
+  criteria = [
+    { property = "uses_default_certificate", condition = "EQUAL", value = true },
+    { property = "minimum_protocol_version", condition = "REGEX", value = "^TLSv1\\.[23]" },
+  ]
+
+# Remediation: request a certificate in ACM (us-east-1) for the domain, add it as an alternate domain name and set ViewerCertificate.ACMCertificateArn
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.24"
+  section = "Use of cryptography"
+[[rules]]
+name = "aws-cloudfront-custom-certificate"
+description = "CloudFront distributions use a custom SSL/TLS certificate rather than the default *.cloudfront.net one"
+level = 0
+object = "aws_cloudfront_distribution"
+tags = ["cloudfront", "tls"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.7"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.h"
+  section = "Cryptography"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC6.7"
+  section = "Protection of data in transmission"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "32.1.a"
+  section = "Pseudonymisation and encryption of personal data"
+
+  [[rules.conditions]]
+  property = "uses_default_certificate"
   condition = "EQUAL"
-  value = "https-only"
+  value = false
 
+# Remediation: set ViewerCertificate.SSLSupportMethod to sni-only and update the distribution
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.24"
+  section = "Use of cryptography"
 [[rules]]
-name = "cloudfront-waf-enabled"
-description = "Ensure CloudFront distribution has WAF web ACL associated"
-level = 2
+name = "aws-cloudfront-sni"
+description = "CloudFront distributions with a custom certificate serve HTTPS with SNI rather than dedicated IP addresses"
+level = 0
 object = "aws_cloudfront_distribution"
-tags = ["waf", "protection", "ddos"]
+tags = ["cloudfront", "tls"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.8"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.h"
+  section = "Cryptography"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC6.7"
+  section = "Protection of data in transmission"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "32.1.a"
+  section = "Pseudonymisation and encryption of personal data"
 
   [[rules.conditions]]
-  property = "web_acl_id"
-  condition = "DIFFERENT"
-  value = ""
+  operator = "OR"
+  criteria = [
+    { property = "uses_default_certificate", condition = "EQUAL", value = true },
+    { property = "ssl_support_method", condition = "EQUAL", value = "sni-only" },
+  ]
 
+# Remediation: set WebACLId to the ARN of a global (us-east-1) WAFv2 web ACL and update the distribution
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.24"
+  section = "Use of cryptography"
 [[rules]]
-name = "cloudfront-logging-enabled"
-description = "Ensure CloudFront distribution has access logging enabled"
-level = 2
-object = "aws_cloudfront_distribution"
-tags = ["logging", "audit", "soc2"]
-
-  [[rules.conditions]]
-  property = "logging_config.bucket"
-  condition = "DIFFERENT"
-  value = ""
-
-[[rules]]
-name = "cloudfront-geo-restriction"
-description = "Ensure CloudFront distribution has geo-restriction configured"
+name = "aws-cloudfront-waf"
+description = "CloudFront distributions are associated with an AWS WAF web ACL"
 level = 1
 object = "aws_cloudfront_distribution"
-tags = ["geo-restriction", "compliance"]
+tags = ["cloudfront", "waf"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.6"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.i"
+  section = "Access control and asset management"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC6.6"
+  section = "Protection against threats from outside system boundaries"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "25"
+  section = "Data protection by design and by default"
 
   [[rules.conditions]]
-  property = "restrictions.geo_restriction.restriction_type"
-  condition = "DIFFERENT"
-  value = "none"
-
-[[rules]]
-name = "cloudfront-custom-error-pages"
-description = "Ensure CloudFront distribution has custom error responses configured"
-level = 1
-object = "aws_cloudfront_distribution"
-tags = ["hardening", "error-handling"]
-
-  [[rules.conditions]]
-  property = "custom_error_response"
-  condition = "DIFFERENT"
-  value = ""
-
-[[rules]]
-name = "cloudfront-origin-protocol-https"
-description = "Ensure CloudFront origin uses HTTPS only"
-level = 2
-object = "aws_cloudfront_distribution"
-tags = ["encryption", "origin", "https"]
-
-  [[rules.conditions]]
-  property = "origin.custom_origin_config.origin_protocol_policy"
+  property = "waf_enabled"
   condition = "EQUAL"
-  value = "https-only"
+  value = true
 
+# Remediation: enable Logging (Enabled, Bucket) in the distribution config, or set up a standard logging v2 delivery (then this check, which reads the distribution config, cannot see it)
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.20"
+  section = "Networks security"
 [[rules]]
-name = "cloudfront-origin-access-identity"
-description = "Ensure CloudFront uses Origin Access Identity for S3 origins"
-level = 2
-object = "aws_cloudfront_distribution"
-tags = ["access-control", "s3", "least-privilege"]
-
-  [[rules.conditions]]
-  property = "origin.s3_origin_config.origin_access_identity"
-  condition = "DIFFERENT"
-  value = ""
-
-[[rules]]
-name = "cloudfront-default-root-object"
-description = "Ensure CloudFront distribution has a default root object"
+name = "aws-cloudfront-logging"
+description = "CloudFront distributions have standard (access) logging enabled"
 level = 1
 object = "aws_cloudfront_distribution"
-tags = ["hardening", "misconfiguration"]
+tags = ["cloudfront", "logging"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.5"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.b"
+  section = "Incident handling"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC7.2"
+  section = "Monitoring of system components for anomalies"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "33"
+  section = "Notification of a personal data breach (detection)"
+
+  [[rules.conditions]]
+  property = "logging_enabled"
+  condition = "EQUAL"
+  value = true
+
+# Remediation: set DefaultRootObject (for example index.html) in the distribution config
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.15"
+  section = "Logging"
+[[rules]]
+name = "aws-cloudfront-default-root-object"
+description = "CloudFront distributions define a default root object, so a request for / does not list or expose the origin"
+level = 1
+object = "aws_cloudfront_distribution"
+tags = ["cloudfront", "hardening"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.1"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.e"
+  section = "Security in acquisition, development and maintenance"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC7.1"
+  section = "Detection of configuration changes and vulnerabilities"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "32.1.b"
+  section = "Confidentiality, integrity, availability and resilience of processing systems"
 
   [[rules.conditions]]
   property = "default_root_object"
   condition = "DIFFERENT"
   value = ""
 
+# Remediation: aws cloudfront create-origin-access-control, set OriginAccessControlId on the S3 origin, then grant cloudfront.amazonaws.com access in the bucket policy with an AWS:SourceArn condition
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.3"
+  section = "Information access restriction"
 [[rules]]
-name = "cloudfront-field-level-encryption"
-description = "Ensure CloudFront distribution uses field-level encryption for sensitive data"
-level = 1
+name = "aws-cloudfront-s3-origin-access-control"
+description = "CloudFront S3 origins use origin access control (OAC) rather than a public bucket or a legacy origin access identity"
+level = 2
 object = "aws_cloudfront_distribution"
-tags = ["encryption", "data-protection"]
+tags = ["cloudfront", "s3"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.13"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.i"
+  section = "Access control and asset management"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC6.6"
+  section = "Protection against threats from outside system boundaries"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "25"
+  section = "Data protection by design and by default"
 
   [[rules.conditions]]
-  property = "default_cache_behavior.field_level_encryption_id"
-  condition = "DIFFERENT"
-  value = ""
+  property = "s3_origins_without_oac"
+  condition = "COUNT"
+  value = 0
 
+# Remediation: set CustomOriginConfig.OriginProtocolPolicy to https-only on the origin
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.3"
+  section = "Information access restriction"
 [[rules]]
-name = "cloudfront-no-deprecated-ssl"
-description = "Ensure CloudFront distribution does not use SSLv3"
-level = 3
+name = "aws-cloudfront-custom-origin-https"
+description = "CloudFront custom origins are reached over HTTPS (not http-only, nor match-viewer while viewers may use HTTP)"
+level = 2
 object = "aws_cloudfront_distribution"
-tags = ["encryption", "deprecated", "vulnerability"]
+tags = ["cloudfront", "tls"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.9"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.h"
+  section = "Cryptography"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC6.7"
+  section = "Protection of data in transmission"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "32.1.a"
+  section = "Pseudonymisation and encryption of personal data"
 
   [[rules.conditions]]
-  property = "viewer_certificate.ssl_support_method"
-  condition = "DIFFERENT"
-  value = "vip"
+  property = "custom_origins_over_http"
+  condition = "COUNT"
+  value = 0
 
+# Remediation: set CustomOriginConfig.OriginSslProtocols to TLSv1.2 only
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.24"
+  section = "Use of cryptography"
 [[rules]]
-name = "cloudfront-response-headers-policy"
-description = "Ensure CloudFront distribution has response headers policy attached"
-level = 1
+name = "aws-cloudfront-custom-origin-no-deprecated-tls"
+description = "CloudFront custom origins do not allow SSLv3, TLS 1.0 or TLS 1.1"
+level = 2
 object = "aws_cloudfront_distribution"
-tags = ["headers", "security-headers", "hardening"]
+tags = ["cloudfront", "tls"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.10"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.h"
+  section = "Cryptography"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "CC6.7"
+  section = "Protection of data in transmission"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "32.1.a"
+  section = "Pseudonymisation and encryption of personal data"
 
   [[rules.conditions]]
-  property = "default_cache_behavior.response_headers_policy_id"
-  condition = "DIFFERENT"
-  value = ""
+  property = "custom_origins_with_deprecated_tls"
+  condition = "COUNT"
+  value = 0
+
+# Remediation: add an OriginGroups entry with a primary and a secondary origin and point the cache behaviors at it
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.24"
+  section = "Use of cryptography"
+[[rules]]
+name = "aws-cloudfront-origin-failover"
+description = "CloudFront distributions have an origin group for failover"
+level = 0
+object = "aws_cloudfront_distribution"
+tags = ["cloudfront", "resilience"]
+
+  [[rules.compliance]]
+  framework = "AWS-FSBP"
+  control = "CloudFront.4"
+  section = "AWS Foundational Security Best Practices"
+
+  [[rules.compliance]]
+  framework = "NIS2"
+  control = "21.2.c"
+  section = "Business continuity"
+
+  [[rules.compliance]]
+  framework = "SOC2"
+  control = "A1.2"
+  section = "Backup and recovery infrastructure"
+
+  [[rules.compliance]]
+  framework = "GDPR"
+  control = "32.1.c"
+  section = "Ability to restore availability and access to personal data"
+
+  [[rules.conditions]]
+  property = "origin_group_count"
+  condition = "SUP"
+  value = 0
+
+  [[rules.compliance]]
+  framework = "ISO-27001"
+  control = "A.8.14"
+  section = "Redundancy of information processing facilities"
