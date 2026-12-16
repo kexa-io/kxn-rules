@@ -37,6 +37,7 @@
   "gcp/gke.toml",
   "gcp/sa-key-expiry.toml",
   "gcp/secrets-rotation.toml",
+  "github/cve-2026-119618.toml",
   "github/security.toml",
   "gitlab/security.toml",
   "googleworkspace/google-workspace-audit.toml",
