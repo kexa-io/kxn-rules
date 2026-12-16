@@ -1,1 +1,3 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2026-142119  generated rules failed the checks (workflow run 49693847218)
+CVE-2026-123903  Broadcom VMware vCenter Server: closed appliance (no distro package or container image) and no build version in HTTP headers or default page
