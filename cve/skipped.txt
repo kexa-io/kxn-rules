@@ -1,1 +1,6 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2022-32793  Apple iOS/iPadOS/macOS/tvOS/watchOS: Apple OS firmware, not visible via http, ssh packages, device, container or gitlab objects
+CVE-2022-26771  Apple iOS/iPadOS/watchOS/tvOS: mobile/embedded OS firmware, not visible via http, ssh packages, device, container or gitlab objects
+CVE-2024-3157  Google Chromium: desktop browser software, version not visible remotely and no distribution package or container image in scope
+CVE-2026-120017  SAP NetWeaver AS ABAP and ABAP Platform: commercial SAP Basis/kernel software with no distribution package or container image, no version exposed via banner, and NVD lists no fixed-version ranges (patch via SAP Note 3849308)
+CVE-2025-29927  Vercel Next.js: npm library embedded in application builds, no distribution package or official container image, and no version in the Server/X-Powered-By header (only "Next.js")
