@@ -1,1 +1,6 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2026-151754  Barracuda Email Security Gateway: hardware/virtual appliance firmware, not an OS package, container image or supported SSH device, and no firmware version in the web interface headers or login page
+CVE-2026-154269  generated rules failed the checks (workflow run 50287302308)
+CVE-2026-133146  Ping Identity PingAM: configuration-dependent flaw (self-service registration in top-level realm), no NVD version ranges, no distribution package, and no version exposed remotely
+CVE-2022-32793  Apple iOS/iPadOS/macOS/tvOS/watchOS: Apple OS GPU driver flaw, not a Linux package, container image or supported SSH device, and no version visible remotely
+CVE-2022-26771  Apple iOS/iPadOS/tvOS/watchOS: IOSurfaceAccelerator kernel flaw in mobile/embedded OS, not a Linux package, container image or supported SSH device, and no version visible remotely
