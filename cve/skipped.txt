@@ -1,1 +1,40 @@
 CVE-2026-40217  BerriAI LiteLLM: Python library/proxy installed via pip or container, no distribution package, and no version in the Server header or default page
+CVE-2026-123890  Broadcom VMware vCenter: closed appliance (no distro package, container image or SSH device object), and the build is not exposed in HTTP banner or default page
+CVE-2025-42884  SAP NetWeaver Enterprise Portal: no distribution package or container image, and the 7.50 support-package level is not exposed in HTTP banner or default page
+CVE-2026-76466  Cisco Expressway Series: closed appliance (no distro package, container image or supported SSH device OS), and the x15.5.x version is not exposed in HTTP banner or default page
+CVE-2024-10441  Synology DiskStation Manager (DSM) / BeeStation OS: NAS appliance OS with no distribution package, and no version in HTTP banner or headers
+CVE-2026-133968  generated rules failed the checks (workflow run 45437180086)
+CVE-2026-134624  N-able MailAssure: hosted email security service/appliance, no remotely visible version and no distribution package or container image
+CVE-2026-103406  Juniper Session Smart Conductor/Router: SSR OS is not a supported device os, no distribution package or container image, and no version visible over HTTP
+CVE-2026-133469  Vates Xen Orchestra: Node.js application installed from source or the XOA appliance, no official distribution package or versioned container image, and no version in HTTP headers or the default page
+CVE-2025-41450  Danfoss AK-SM 800A Series: embedded controller firmware, not a supported SSH device/OS, no package or container image, and no firmware version exposed over HTTP
+CVE-2023-25914  Danfoss AK-SM 800A Series: embedded controller firmware, not a supported SSH device/OS, no package or container image, and no firmware version exposed over HTTP
+CVE-2023-25915  Danfoss AK-SM 800A Series: embedded controller firmware, not a supported SSH device/OS, no package or container image, and no firmware version exposed over HTTP
+CVE-2026-120705  OSGeo GeoServer: not in NVD yet and the KEV entry gives no affected/fixed versions, so no safe version range can be written
+CVE-2026-129243  OSGeo GeoServer: not in NVD yet and the KEV entry gives no affected/fixed versions, so no safe version range can be written
+CVE-2026-136716  generated rules failed the checks (workflow run 46473452133)
+CVE-2026-125160  TYPO3 CMS: PHP application installed via Composer, no distribution package or official container image for affected versions, and no version exposed in headers or default page
+CVE-2026-87887  Acronis Backup plugin for cPanel & WHM / Plesk: vendor-installed hosting-panel plugin, not an OS package or container image, and no version visible remotely
+CVE-2026-139934  Microsoft Azure API Management: Azure-hosted cloud service fixed by the vendor, no installable package, image or version visible remotely
+CVE-2026-80325  Ping Identity PingIDM: Java application distributed as a zip, no distribution package or public container image, no version visible remotely, and the fix also needs a configuration update
+CVE-2026-80326  Ping Identity PingIDM: Java application distributed as a zip, no distribution package or public container image, and no version visible remotely
+CVE-2026-142748  Microsoft .NET Framework: NVD gives no affected builds or fixed UBR, and the framework version is not visible remotely
+CVE-2026-145717  F5 BIG-IP APM: network appliance (F5 is not a supported device vendor), no version in HTTP headers or page, and NVD lists no affected ranges
+CVE-2026-144435  F5 AI Guardrails and Red Team: vendor appliance/service with no distribution package, no version in HTTP headers or page, NVD lists no affected ranges, and exposure depends on a non-default setting (CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL) not visible remotely
+CVE-2026-131530  Cisco Secure Email Gateway (AsyncOS): appliance OS not among supported SSH device OSes, no version in HTTP headers or page, and NVD has no affected ranges yet
+CVE-2026-136858  generated rules failed the checks (workflow run 49159302082)
+CVE-2026-147577  Fortinet FortiAnalyzer/FortiManager: appliance firmware, not a distribution package or container image, no fortimanager/fortianalyzer OS in the SSH device object, and no version in HTTP headers or default page
+CVE-2026-105519  generated rules failed the checks (workflow run 49159302082)
+CVE-2026-0342  generated rules failed the checks (workflow run 49159302082)
+CVE-2026-23871  Meta WhatsApp for Android / WhatsApp Business for Android: mobile app, no distribution package, container image or remotely visible version
+CVE-2026-140097  Vite: npm development-time library with no distribution package or official container image, and the dev server exposes no version in headers or pages
+CVE-2026-142119  generated rules failed the checks (workflow run 49844357830)
+CVE-2026-123903  Broadcom VMware vCenter Server: closed appliance (VCSA) with no distribution package or container image, and no version exposed to the http or ssh objects
+CVE-2022-32793  Apple iOS/iPadOS/macOS/tvOS/watchOS: Apple OS GPU driver flaw, not a Linux package, container image or supported SSH device, and no version visible remotely
+CVE-2022-26771  Apple iOS/iPadOS/tvOS/watchOS: IOSurfaceAccelerator kernel flaw in mobile/embedded OS, not a Linux package, container image or supported SSH device, and no version visible remotely
+CVE-2024-3157  Google Chromium: desktop browser software, version not visible remotely and no distribution package or container image in scope
+CVE-2026-120017  SAP NetWeaver AS ABAP and ABAP Platform: commercial SAP Basis/kernel software with no distribution package or container image, no version exposed via banner, and NVD lists no fixed-version ranges (patch via SAP Note 3849308)
+CVE-2025-29927  Vercel Next.js: npm library embedded in application builds, no distribution package or official container image, and no version in the Server/X-Powered-By header (only "Next.js")
+CVE-2026-151754  Barracuda Email Security Gateway: hardware/virtual appliance firmware, not an OS package, container image or supported SSH device, and no firmware version in the web interface headers or login page
+CVE-2026-154269  generated rules failed the checks (workflow run 50287302308)
+CVE-2026-133146  Ping Identity PingAM: configuration-dependent flaw (self-service registration in top-level realm), no NVD version ranges, no distribution package, and no version exposed remotely
