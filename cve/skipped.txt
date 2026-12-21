@@ -31,3 +31,8 @@ CVE-2026-120017  SAP NetWeaver AS ABAP and ABAP Platform: commercial SAP Basis/k
 CVE-2025-29927  Vercel Next.js: npm library embedded in application builds, no distribution package or official container image, and no version in the Server/X-Powered-By header (only "Next.js")
 CVE-2026-151754  Barracuda Email Security Gateway: hardware/virtual appliance firmware, not an OS package, container image or supported SSH device, and no firmware version in the web interface headers or login page
 CVE-2026-133146  Ping Identity PingAM: configuration-dependent flaw (self-service registration in top-level realm), no NVD version ranges, no distribution package, and no version exposed remotely
+CVE-2026-152070  Acronis Backup plugin for cPanel & WHM: vendor-distributed plugin with no known distribution package name, and the build is not exposed over HTTP
+CVE-2026-152079  Acronis Backup plugin for cPanel & WHM: vendor-distributed plugin with no known distribution package name, NVD lists no affected ranges, and the build is not exposed over HTTP
+CVE-2026-146888  Mitel MiCollab: closed vendor appliance/server suite with no distribution package or container image, no version in HTTP headers or default page, and NVD lists no affected ranges
+CVE-2026-146879  Mitel MiCollab (AWV component): closed vendor appliance/server suite with no distribution package or container image, no version in HTTP headers or default page, and NVD lists no affected ranges
+CVE-2026-146868  Mitel MiCollab and MiVoice Business SVI: closed vendor appliance/server suite with no distribution package or container image, and no version in HTTP headers or default page
