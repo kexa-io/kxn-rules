@@ -31,3 +31,6 @@ CVE-2026-120017  SAP NetWeaver AS ABAP and ABAP Platform: commercial SAP Basis/k
 CVE-2025-29927  Vercel Next.js: npm library embedded in application builds, no distribution package or official container image, and no version in the Server/X-Powered-By header (only "Next.js")
 CVE-2026-151754  Barracuda Email Security Gateway: hardware/virtual appliance firmware, not an OS package, container image or supported SSH device, and no firmware version in the web interface headers or login page
 CVE-2026-133146  Ping Identity PingAM: configuration-dependent flaw (self-service registration in top-level realm), no NVD version ranges, no distribution package, and no version exposed remotely
+CVE-2026-152654  SonicWall SMA1000 Appliances: closed appliance firmware (no distro package, container image or supported SSH device vendor), and the 12.4.x build is not exposed in HTTP banner or default page
+CVE-2026-139968  Six Apart Movable Type: Perl CMS installed from a vendor archive, no distribution package or official container image, and no version in the Server header or default page
+CVE-2026-155261  Rocket Software Rocket Terminal Emulator Web Edition (RTE Web): vendor-distributed Java web application, no distribution package or public container image, and no version exposed in HTTP headers or default page
