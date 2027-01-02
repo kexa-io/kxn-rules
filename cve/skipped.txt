@@ -31,3 +31,8 @@ CVE-2026-120017  SAP NetWeaver AS ABAP and ABAP Platform: commercial SAP Basis/k
 CVE-2025-29927  Vercel Next.js: npm library embedded in application builds, no distribution package or official container image, and no version in the Server/X-Powered-By header (only "Next.js")
 CVE-2026-151754  Barracuda Email Security Gateway: hardware/virtual appliance firmware, not an OS package, container image or supported SSH device, and no firmware version in the web interface headers or login page
 CVE-2026-133146  Ping Identity PingAM: configuration-dependent flaw (self-service registration in top-level realm), no NVD version ranges, no distribution package, and no version exposed remotely
+CVE-2026-160777  Halo Service Solutions HaloPSA: commercial ITSM platform (SaaS or Windows on-prem install) with no distribution package or public container image, and no version in HTTP headers or the default page
+CVE-2026-107105  Trellix HX Console (Endpoint Security HX Server): vendor appliance, no distribution package or container image, not a supported SSH device OS, and no version visible in HTTP headers or the default page
+CVE-2026-149566  Broadcom VMware vCenter: closed appliance (no distro package, container image or SSH device object), and the build is not exposed in HTTP banner or default page
+CVE-2026-13403  Trellix HX Console (Endpoint Security HX Server): vendor appliance, no distribution package or container image, not a supported SSH device OS, and no version visible in HTTP headers or the default page
+CVE-2026-107101  Trellix HX Console (Endpoint Security HX Server): vendor appliance, no distribution package or container image, not a supported SSH device OS, and no version visible in HTTP headers or the default page
